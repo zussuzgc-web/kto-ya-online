@@ -1,0 +1,607 @@
+/* ==========================================================================
+   Карточка бойца + сетка доски
+   ========================================================================== */
+
+.brawler-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+
+/* Колоды из 10 персонажей: крупнее карточки, ровная сетка 5×2 */
+.brawler-grid--ten {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+.pick-grid.brawler-grid--ten {
+  max-width: 1180px;
+  margin-inline: auto;
+}
+@media (max-width: 760px) {
+  .brawler-grid--ten {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+@media (max-width: 520px) {
+  .brawler-grid--ten {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .pick-grid.brawler-grid--ten {
+    max-width: none;
+  }
+  .board-grid.brawler-grid--ten {
+    gap: 10px;
+  }
+}
+
+.brawler-card {
+  --card-bg: var(--sun);
+  --card-accent: var(--orange);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 7px;
+  background: var(--surface);
+  border: var(--line) solid var(--ink);
+  border-radius: 19px;
+  box-shadow: 4px 4px 0 var(--ink);
+  color: var(--ink);
+  font-family: var(--font-body);
+  text-align: left;
+  transition:
+    transform 160ms var(--ease),
+    box-shadow 160ms var(--ease),
+    background-color 160ms var(--ease);
+}
+
+button.brawler-card {
+  appearance: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.brawler-card__art {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  overflow: hidden;
+  border: 2.5px solid var(--ink);
+  border-radius: 13px;
+  background-color: var(--card-bg);
+  isolation: isolate;
+}
+
+.brawler-card__rays {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 178%;
+  aspect-ratio: 1;
+  z-index: 0;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 255, 255, 0.28) 0deg 11deg,
+    rgba(255, 255, 255, 0) 11deg 22deg
+  );
+  pointer-events: none;
+}
+
+.brawler-card__art::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: radial-gradient(circle, rgba(17, 17, 17, 0.22) 1.2px, transparent 1.45px);
+  background-size: 9px 9px;
+  opacity: 0.55;
+  -webkit-mask-image: linear-gradient(140deg, #000 0%, transparent 48%);
+  mask-image: linear-gradient(140deg, #000 0%, transparent 48%);
+  pointer-events: none;
+}
+
+.brawler-card__portrait {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+}
+.character-visual {
+  display: block;
+  object-fit: contain;
+  object-position: center bottom;
+  padding: 2% 3% 0;
+  filter: drop-shadow(2px 3px 0 rgba(17, 17, 17, 0.24));
+  user-select: none;
+  pointer-events: none;
+}
+.character-visual--contain {
+  object-fit: contain;
+  object-position: center bottom;
+}
+.character-visual--cover {
+  object-fit: cover;
+  object-position: center top;
+  padding: 0;
+  filter: none;
+}
+
+.brawler-card__num {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  background: var(--sun);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  box-shadow: 1.5px 1.5px 0 var(--ink);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+.brawler-card__role {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  border-radius: 9px;
+  box-shadow: 1.5px 1.5px 0 var(--ink);
+}
+
+.brawler-card__stripe {
+  display: block;
+  flex: 0 0 auto;
+  width: 50%;
+  height: 7px;
+  margin: -1px auto 0;
+  background: var(--card-accent);
+  border: 2.5px solid var(--ink);
+  border-top: 0;
+  border-radius: 0 0 7px 7px;
+}
+
+.brawler-card__info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 5px 2px 2px;
+  text-align: center;
+}
+
+.brawler-card__name {
+  display: block;
+  max-width: 100%;
+  font-family: var(--font-display);
+  font-size: clamp(14px, 0.55vw + 9px, 17px);
+  line-height: 1.08;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.brawler-card__meta {
+  display: block;
+  max-width: 100%;
+  color: var(--ink-2);
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+/* ------------------------------ Интерактивность ---------------------------- */
+
+@media (hover: hover) {
+  .brawler-card.is-interactive:hover:not(.is-eliminated) {
+    transform: translate(-2px, -2px) rotate(-0.6deg);
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+  .brawler-card.is-interactive.is-eliminated:hover {
+    transform: translate(-1px, -1px) rotate(0deg) scale(0.98);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+}
+
+.brawler-card.is-interactive:active {
+  transform: translate(2px, 2px) scale(0.99);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.brawler-card:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* Выбрана (экран секретного выбора) */
+.brawler-card.is-selected {
+  z-index: 3;
+  transform: translate(-2px, -2px) rotate(-0.4deg);
+  background: #fff7df;
+  box-shadow:
+    0 0 0 3px var(--surface),
+    0 0 0 6px var(--teal),
+    8px 8px 0 var(--ink);
+}
+.brawler-card.is-selected .brawler-card__num {
+  background: var(--teal);
+  color: var(--surface);
+  border-color: var(--ink);
+}
+.brawler-card.is-selected .brawler-card__info::after {
+  content: 'Твой секрет';
+  display: inline-block;
+  margin-top: 3px;
+  padding: 3px 8px;
+  background: var(--teal);
+  color: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: var(--r-pill);
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .brawler-card.is-selected:hover {
+    transform: translate(-2px, -2px) rotate(-0.4deg);
+    box-shadow:
+      0 0 0 3px var(--surface),
+      0 0 0 6px var(--teal),
+      8px 8px 0 var(--ink);
+  }
+}
+
+/* Вычеркнута */
+.brawler-card.is-eliminated {
+  --elim-tilt: -0.7deg;
+  background: #efe6ce;
+  box-shadow: 2px 2px 0 var(--ink);
+  transform: rotate(var(--elim-tilt)) scale(0.97);
+}
+.brawler-card.is-eliminated:nth-child(3n + 1) {
+  --elim-tilt: -0.7deg;
+}
+.brawler-card.is-eliminated:nth-child(3n + 2) {
+  --elim-tilt: 0.55deg;
+}
+.brawler-card.is-eliminated:nth-child(3n) {
+  --elim-tilt: -0.25deg;
+}
+.brawler-card.is-eliminated .brawler-card__art {
+  filter: grayscale(1) contrast(0.86);
+  opacity: 0.5;
+}
+.brawler-card.is-eliminated .brawler-card__rays {
+  opacity: 0.35;
+}
+.brawler-card.is-eliminated .brawler-card__stripe {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+.brawler-card.is-eliminated .brawler-card__name {
+  color: var(--ink-2);
+  text-decoration: line-through 2.5px var(--red);
+}
+.brawler-card.is-eliminated .brawler-card__meta {
+  opacity: 0.65;
+}
+.brawler-card.is-eliminated .brawler-card__num,
+.brawler-card.is-eliminated .brawler-card__role {
+  opacity: 0.55;
+}
+
+.brawler-card__stamp {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  z-index: 5;
+  padding: 4px 7px;
+  transform: translate(-50%, -50%) rotate(-11deg);
+  background: var(--surface);
+  color: var(--red);
+  border: 2.5px solid var(--red);
+  border-radius: 7px;
+  box-shadow: 2px 2px 0 rgba(17, 17, 17, 0.9);
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Анимация вычёркивания: карточка вздрагивает, через портрет проходит красный слэш,
+   штамп «ВЫЧЕРКНУТ» вбивается сверху, а из карточки разлетаются конфетти-искры. */
+.brawler-card__slash {
+  position: absolute;
+  z-index: 4;
+  left: -12%;
+  top: 36%;
+  width: 124%;
+  height: 13px;
+  background: var(--red);
+  border: 2.5px solid var(--ink);
+  border-radius: var(--r-pill);
+  box-shadow: 2px 2px 0 rgba(17, 17, 17, 0.8);
+  opacity: 0;
+  transform-origin: left center;
+  pointer-events: none;
+}
+.brawler-card__fx {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  overflow: visible;
+  pointer-events: none;
+}
+.brawler-card__fx i {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: var(--fx-size, 8px);
+  height: var(--fx-size, 8px);
+  margin: calc(var(--fx-size, 8px) / -2);
+  background: var(--fx-color, var(--sun));
+  border: 2px solid var(--ink);
+  border-radius: var(--fx-radius, 2px);
+  opacity: 0;
+}
+
+.brawler-card.is-eliminated.just-eliminated {
+  z-index: 4;
+  animation: cardKnock 480ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.brawler-card.is-eliminated.just-eliminated .brawler-card__slash {
+  animation: slashSweep 480ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.brawler-card.is-eliminated.just-eliminated .brawler-card__stamp {
+  animation: stampSlam 430ms cubic-bezier(0.2, 0.8, 0.2, 1) 85ms both;
+}
+.brawler-card.is-eliminated.just-eliminated .brawler-card__fx i {
+  animation: fxBurst 660ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: var(--fx-delay, 0ms);
+}
+
+@keyframes cardKnock {
+  0% {
+    transform: rotate(0deg) scale(1.02);
+    background-color: #ffe1d9;
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+  18% {
+    transform: translate(-4px, 3px) rotate(-2.6deg) scale(1.04);
+    background-color: #ffd2c6;
+  }
+  38% {
+    transform: translate(4px, -2px) rotate(2deg) scale(1.02);
+  }
+  58% {
+    transform: translate(-3px, 1px) rotate(-1.2deg) scale(0.99);
+  }
+  78% {
+    transform: translate(2px, 0) rotate(0.2deg) scale(0.97);
+  }
+  100% {
+    transform: rotate(var(--elim-tilt, -0.7deg)) scale(0.97);
+    background-color: #efe6ce;
+  }
+}
+@keyframes slashSweep {
+  0% {
+    opacity: 0;
+    transform: translate(-28%, -6px) rotate(-34deg) scaleX(0.1);
+  }
+  24% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(-34deg) scaleX(1.14);
+  }
+  64% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(-34deg) scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(16%, 5px) rotate(-34deg) scaleX(1.02);
+  }
+}
+@keyframes stampSlam {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-26deg) scale(2.7);
+  }
+  60% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(-8deg) scale(0.86);
+  }
+  82% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(-12deg) scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(-11deg) scale(1);
+  }
+}
+@keyframes fxBurst {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.4) rotate(0deg);
+  }
+  12% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--fx-dx, 0px), var(--fx-dy, -30px)) scale(1.05) rotate(var(--fx-rot, 120deg));
+  }
+}
+
+/* ------------------------------- Варианты карточек ------------------------- */
+
+/* Крупная карточка для витрины на главной */
+.brawler-card--hero {
+  padding: 10px;
+  border-width: var(--line-hero);
+  border-radius: 24px;
+  box-shadow: var(--sh-3);
+}
+.brawler-card--hero .brawler-card__art {
+  border-width: 3px;
+  border-radius: 16px;
+}
+.brawler-card--hero .brawler-card__num {
+  top: 9px;
+  left: 9px;
+  width: 34px;
+  height: 34px;
+  font-size: 13px;
+}
+.brawler-card--hero .brawler-card__role {
+  top: 9px;
+  right: 9px;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+}
+.brawler-card--hero .brawler-card__info {
+  padding-top: 8px;
+  gap: 4px;
+}
+.brawler-card--hero .brawler-card__name {
+  font-size: clamp(17px, 1.35vw, 22px);
+}
+.brawler-card--hero .brawler-card__meta {
+  font-size: 12px;
+}
+
+/* Карточка-итог на экране победы */
+.brawler-card--result {
+  padding: 11px;
+  border-width: var(--line-hero);
+  border-radius: 28px;
+  box-shadow: 10px 10px 0 var(--ink);
+}
+.brawler-card--result .brawler-card__art {
+  border-width: 3px;
+  border-radius: 19px;
+}
+.brawler-card--result .brawler-card__role {
+  top: 10px;
+  right: 10px;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+}
+.brawler-card--result .brawler-card__info {
+  padding: 10px 4px 4px;
+  gap: 5px;
+}
+.brawler-card--result .brawler-card__name {
+  font-size: clamp(24px, 2.4vw, 34px);
+}
+.brawler-card--result .brawler-card__meta {
+  font-size: 13px;
+}
+
+/* Мини-карточка для списков */
+.brawler-card--mini {
+  padding: 5px;
+  border-width: 2.5px;
+  border-radius: 14px;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.brawler-card--mini .brawler-card__art {
+  border-width: 2px;
+  border-radius: 9px;
+}
+.brawler-card--mini .brawler-card__stripe {
+  height: 5px;
+  width: 46%;
+  border-width: 2px;
+  border-top: 0;
+}
+.brawler-card--mini .brawler-card__info {
+  padding: 3px 1px 1px;
+}
+.brawler-card--mini .brawler-card__name {
+  font-size: 11.5px;
+  line-height: 1.1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brawler-card.is-eliminated.just-eliminated {
+    animation: none;
+  }
+  .brawler-card.is-eliminated.just-eliminated .brawler-card__slash,
+  .brawler-card.is-eliminated.just-eliminated .brawler-card__fx {
+    display: none;
+  }
+  .brawler-card.is-eliminated.just-eliminated .brawler-card__stamp {
+    animation: none;
+  }
+}
+
+/* На узких экранах прячем порядковый номер у вычеркнутых? Нет — оставляем всё читаемым. */
+@media (max-width: 420px) {
+  .brawler-grid {
+    gap: 10px;
+  }
+  .brawler-card {
+    padding: 6px;
+    border-radius: 17px;
+  }
+  .brawler-card__num {
+    top: 6px;
+    left: 6px;
+    width: 25px;
+    height: 25px;
+    font-size: 10px;
+  }
+  .brawler-card__role {
+    top: 6px;
+    right: 6px;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+  }
+  .brawler-card__stamp {
+    font-size: 9.5px;
+    padding: 3px 6px;
+  }
+}

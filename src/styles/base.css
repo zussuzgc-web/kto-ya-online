@@ -1,0 +1,621 @@
+/* ==========================================================================
+   «Жёлтый шум» — базовая дизайн-система
+   Комикс-зин + аркадный стикер-пак: плоские заливки, жёсткие тени, галфтон.
+   ========================================================================== */
+
+:root {
+  /* Цвет */
+  --ink: #111111;
+  --ink-2: #5a5344;
+  --paper: #fff3d1;
+  --paper-deep: #f6e2b4;
+  --surface: #fffcf2;
+  --sun: #ffc400;
+  --sun-soft: #ffe27a;
+  --orange: #ff6a1f;
+  --teal: #007a70;
+  --teal-bright: #10b5a4;
+  --red: #c92b21;
+  --red-bright: #f04438;
+  --green: #157a42;
+  --focus: #0b57d0;
+
+  /* Типографика */
+  --font-display: 'Russo One', 'Arial Black', system-ui, sans-serif;
+  --font-body: 'Rubik', 'Segoe UI', system-ui, sans-serif;
+
+  /* Форма */
+  --line: 3px;
+  --line-hero: 4px;
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-pill: 999px;
+  --sh-1: 3px 3px 0 var(--ink);
+  --sh-2: 5px 5px 0 var(--ink);
+  --sh-3: 8px 8px 0 var(--ink);
+
+  /* Ритм */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --dur: 200ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  min-height: 100vh;
+  isolation: isolate;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: var(--sun);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ------------------------------ Каркас и фон ------------------------------ */
+
+.app-shell {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+}
+
+.bg-comic {
+  background-color: var(--paper);
+  background-image: radial-gradient(circle at 1px 1px, rgba(17, 17, 17, 0.11) 1.1px, transparent 1.5px);
+  background-size: 12px 12px;
+}
+
+.container {
+  width: min(100% - 40px, 1400px);
+  margin-inline: auto;
+}
+
+@media (max-width: 640px) {
+  .container {
+    width: min(100% - 28px, 1400px);
+  }
+}
+
+/* ------------------------------- Типографика ------------------------------ */
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.kicker--pill {
+  padding: 7px 12px;
+  background: var(--ink);
+  color: var(--sun);
+  border-radius: var(--r-pill);
+}
+
+.kicker--sun {
+  padding: 7px 12px;
+  background: var(--sun);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  border-radius: var(--r-pill);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.lead {
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.muted {
+  color: var(--ink-2);
+}
+
+.text-caps {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* -------------------------------- Поверхности ----------------------------- */
+
+.panel {
+  background: var(--surface);
+  border: var(--line) solid var(--ink);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-2);
+}
+
+.sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: var(--sun);
+  color: var(--ink);
+  border: var(--line) solid var(--ink);
+  border-radius: 12px;
+  box-shadow: var(--sh-1);
+  font-family: var(--font-body);
+  font-weight: 900;
+  font-size: 13px;
+  line-height: 1.1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 2px solid var(--ink);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.chip--sun {
+  background: var(--sun);
+}
+.chip--green {
+  background: var(--green);
+  border-color: var(--ink);
+  color: var(--surface);
+}
+.chip--red {
+  background: var(--red);
+  border-color: var(--ink);
+  color: var(--surface);
+}
+.chip--ink {
+  background: var(--ink);
+  color: var(--sun);
+}
+
+/* ---------------------------------- Кнопки -------------------------------- */
+
+.btn {
+  --btn-bg: var(--sun);
+  --btn-fg: var(--ink);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 22px;
+  border: var(--line) solid var(--ink);
+  border-radius: 14px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--font-body);
+  font-weight: 900;
+  font-size: 15px;
+  line-height: 1.15;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 4px 4px 0 var(--ink);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    background-color var(--dur) var(--ease);
+}
+
+.btn--primary {
+  --btn-bg: var(--sun);
+  --btn-fg: var(--ink);
+}
+.btn--secondary {
+  --btn-bg: var(--surface);
+  --btn-fg: var(--ink);
+}
+.btn--risk {
+  --btn-bg: var(--orange);
+  --btn-fg: var(--ink);
+}
+.btn--danger {
+  --btn-bg: var(--red);
+  --btn-fg: var(--surface);
+}
+.btn--ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--ink);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.btn--sm {
+  min-height: 40px;
+  padding: 8px 14px;
+  font-size: 13px;
+  border-radius: 12px;
+  box-shadow: var(--sh-1);
+}
+.btn--lg {
+  min-height: 58px;
+  padding: 14px 28px;
+  font-size: 17px;
+  border-radius: 16px;
+  box-shadow: 5px 5px 0 var(--ink);
+}
+.btn--block {
+  width: 100%;
+}
+
+.btn__icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+}
+.btn__icon svg {
+  width: 20px;
+  height: 20px;
+}
+.btn__label {
+  display: inline-block;
+}
+
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  background: #e9dfc4;
+  color: rgba(17, 17, 17, 0.45);
+  border-color: rgba(17, 17, 17, 0.35);
+  box-shadow: 3px 3px 0 rgba(17, 17, 17, 0.22);
+  cursor: not-allowed;
+}
+
+@media (hover: hover) {
+  .btn:hover:not(:disabled):not([aria-disabled='true']) {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+  .btn--sm:hover:not(:disabled) {
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+  .btn--lg:hover:not(:disabled) {
+    box-shadow: 8px 8px 0 var(--ink);
+  }
+  .btn--ghost:hover:not(:disabled) {
+    background: var(--sun);
+    border-color: var(--ink);
+    box-shadow: var(--sh-1);
+  }
+}
+
+.btn:active:not(:disabled):not([aria-disabled='true']) {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: var(--line) solid var(--ink);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--sh-1);
+  cursor: pointer;
+  transition:
+    transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    background-color var(--dur) var(--ease);
+}
+
+.icon-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+@media (hover: hover) {
+  .icon-btn:hover:not(:disabled) {
+    background: var(--sun);
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+}
+
+.icon-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.icon-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.icon-btn--dark {
+  background: var(--ink);
+  color: var(--sun);
+}
+
+/* --------------------------------- Модалки -------------------------------- */
+
+.modal-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(17, 17, 17, 0.62);
+  overflow-y: auto;
+  animation: fadeIn 160ms ease both;
+}
+
+.modal-panel {
+  position: relative;
+  width: min(100%, 640px);
+  max-height: calc(100dvh - 48px);
+  padding: 30px;
+  background: var(--surface);
+  border: var(--line-hero) solid var(--ink);
+  border-radius: 26px;
+  box-shadow: var(--sh-3);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  animation: popIn 240ms var(--ease) both;
+}
+
+.modal-panel:focus {
+  outline: none;
+}
+
+.modal-panel--wide {
+  width: min(100%, 860px);
+}
+
+.modal-panel--narrow {
+  width: min(100%, 520px);
+}
+
+.modal-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 6;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+}
+
+.modal-head {
+  padding-right: 48px;
+}
+
+.modal-title {
+  margin-top: 10px;
+  font-size: clamp(26px, 4vw, 36px);
+  line-height: 1.05;
+}
+
+.modal-sub {
+  margin-top: 10px;
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .modal-layer {
+    padding: 0;
+    align-items: end;
+  }
+  .modal-panel,
+  .modal-panel--wide,
+  .modal-panel--narrow {
+    width: 100%;
+    max-height: 92dvh;
+    padding: 24px 18px calc(22px + env(safe-area-inset-bottom));
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 -5px 0 var(--ink);
+    animation: sheetIn 260ms var(--ease) both;
+  }
+  .modal-close {
+    top: 14px;
+    right: 14px;
+  }
+}
+
+/* ------------------------------- Анимации --------------------------------- */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sheetIn {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes stampIn {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-22deg) scale(2.2);
+  }
+  65% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(-11deg) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(-11deg) scale(1);
+  }
+}
+
+@keyframes spinSlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes floatY {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
