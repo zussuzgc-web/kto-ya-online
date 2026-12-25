@@ -5,12 +5,12 @@ import { UNIVERSES, getDeck } from '../data/universes';
 import { getQuestionSplit } from './questionSplit';
 
 describe('Вселенные', () => {
-  it('их шесть, id уникальны, среди них есть Brawl Stars', () => {
-    expect(UNIVERSES).toHaveLength(6);
-    expect(new Set(UNIVERSES.map((u) => u.id)).size).toBe(6);
+  it('их семь, id уникальны, среди них есть Brawl Stars и Гравити Фолз', () => {
+    expect(UNIVERSES).toHaveLength(7);
+    expect(new Set(UNIVERSES.map((u) => u.id)).size).toBe(7);
     expect(UNIVERSES.map((u) => u.id)).toContain('brawl');
     expect(UNIVERSES.map((u) => u.id)).toEqual(
-      expect.arrayContaining(['marvel', 'dc', 'harry-potter', 'minecraft', 'star-wars']),
+      expect.arrayContaining(['marvel', 'dc', 'harry-potter', 'minecraft', 'star-wars', 'gravity-falls']),
     );
   });
 

@@ -1,5 +1,6 @@
 import { brawlModule } from './brawl';
 import { dcModule } from './dc';
+import { gravityFallsModule } from './gravity-falls';
 import { hpModule } from './harry-potter';
 import { marvelModule } from './marvel';
 import { minecraftModule } from './minecraft';
@@ -13,6 +14,7 @@ export const UNIVERSE_MODULES: UniverseModule[] = [
   hpModule,
   minecraftModule,
   starwarsModule,
+  gravityFallsModule,
 ];
 
 export type { UniverseModule } from './types';
